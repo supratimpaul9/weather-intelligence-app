@@ -1,20 +1,20 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Weather Intelligence App
 
-# Run and deploy your AI Studio app
+A responsive web application built to display live weather details, a 7-day forecast, and rule-based planning recommendations using the public Open-Meteo API endpoints.
 
-This contains everything you need to run your app locally.
+## Deployment Instructions
 
-View your app in AI Studio: https://ai.studio/apps/01a9eab9-f27a-478d-b4a9-f5908cb1307f
+### Phase 1: AI Studio to GitHub Sync
+1. The user interface and core components were created within the Google AI Studio App Build workspace.
+2. Rule-based conditional layout components were implemented for the 'Plan Your Day' feature to provide instant local suggestions without external API dependencies.
+3. The codebase was synced directly to GitHub via the built-in 'Sync to GitHub' connector panel, populating the repository automatically.
 
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+### Phase 2: Cloudflare Pages Configuration
+1. Logged into the Cloudflare Dashboard and navigated to the **Workers & Pages** console hub.
+2. Selected **Create a project** -> **Pages** -> **Connect to Git**.
+3. Linked the `weather-intelligence-app` repository directly from GitHub.
+4. Configured the project parameters exactly as required for build compilation:
+   - **Framework Preset**: React (Vite)
+   - **Build Command**: `npm run build` 
+   - **Build Output Directory**: `dist`
+5. Successfully initialized **Save and Deploy** to generate the public production domain URL.
